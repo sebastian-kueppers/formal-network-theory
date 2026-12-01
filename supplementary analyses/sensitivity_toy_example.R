@@ -556,12 +556,15 @@ plot_network(p.c$negative, labels = seq_len(nrow(p.c$negative$W)),
 combined.c <-
   net_panel(net.files.c[["mixed"]]) + net_panel(net.files.c[["positive"]]) +
   net_panel(net.files.c[["negative"]]) +
-  scatter_states(p.c$mixed,    colour = FALSE, title = NULL, xlab = "stateE1", ylab = "stateE2") +
-  scatter_states(p.c$positive, colour = FALSE, title = NULL, xlab = "stateE1", ylab = NULL) +
-  scatter_states(p.c$negative, colour = FALSE, title = NULL, xlab = "stateE1", ylab = NULL) +
+  scatter_states(p.c$mixed,    colour = FALSE, title = NULL, xlab = "stateE1", ylab = "stateE2",
+                 base_size = 18) +
+  scatter_states(p.c$positive, colour = FALSE, title = NULL, xlab = "stateE1", ylab = NULL,
+                 base_size = 18) +
+  scatter_states(p.c$negative, colour = FALSE, title = NULL, xlab = "stateE1", ylab = NULL,
+                 base_size = 18) +
   plot_layout(nrow = 2, byrow = TRUE) +
-  plot_annotation(tag_levels = "A",
-                  theme = theme(plot.tag = element_text(face = "bold", size = 16)))
+  plot_annotation(tag_levels = "A") &
+  theme(plot.tag = element_text(face = "bold", size = 24))
 
 print(combined.c)
 ggsave(file.path(out.dir, "combined_network_scatter_c_central_ABCDEF.png"),

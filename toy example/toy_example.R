@@ -32,7 +32,7 @@ dir.create(out.dir, recursive = TRUE, showWarnings = FALSE)
 
 #TRUE: run the three simulations (takes a while) and save them
 #FALSE: load the saved simulations from out.dir
-run.sim <- TRUE
+run.sim <- FALSE
 
 ##################################################
 ##################################################
@@ -470,23 +470,24 @@ net.negative <- plot_network(toy.p$negative, labels = seq_len(nrow(toy.p$negativ
 
 #scatter plots: black points, y-axis title only in the left column
 scatter.mixed    <- scatter_states(toy.p$mixed,    colour = FALSE, title = NULL,
-                                   xlab = "stateE1", ylab = "stateE2")
+                                   xlab = "stateE1", ylab = "stateE2", base_size = 18)
 scatter.positive <- scatter_states(toy.p$positive, colour = FALSE, title = NULL,
-                                   xlab = "stateE1", ylab = NULL)
+                                   xlab = "stateE1", ylab = NULL,      base_size = 18)
 scatter.negative <- scatter_states(toy.p$negative, colour = FALSE, title = NULL,
-                                   xlab = "stateE1", ylab = NULL)
+                                   xlab = "stateE1", ylab = NULL,      base_size = 18)
 
 combined.net.scatter <-
   net_panel(net.files[["mixed"]]) + net_panel(net.files[["positive"]]) +
   net_panel(net.files[["negative"]]) +
   scatter.mixed + scatter.positive + scatter.negative +
   plot_layout(nrow = 2, byrow = TRUE) +
-  plot_annotation(tag_levels = "A",
-                  theme = theme(plot.tag = element_text(face = "bold", size = 16)))
+  plot_annotation(tag_levels = "A") &
+  theme(plot.tag = element_text(face = "bold", size = 24))
 
 print(combined.net.scatter)
 ggsave(file.path(out.dir, "combined_network_scatter_ABCDEF.png"),
        plot = combined.net.scatter, width = 15, height = 10, dpi = 300)
+
 
 ###MIN histograms by kind of goal activation
 #coord_cartesian instead of scale limits, so that no bar is dropped at the edges

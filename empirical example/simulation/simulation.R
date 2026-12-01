@@ -39,7 +39,7 @@ dir.create(out.dir.fig, recursive = TRUE, showWarnings = FALSE)
 
 #TRUE: run the three simulations (takes a while) and save them
 #FALSE: load the saved simulations from out.dir
-run.sim  <- TRUE
+run.sim  <- FALSE
 sim.file <- file.path(out.dir, "cooccurrence_sims_threshold-0-4_m1-1-3.rds")
 
 ##################################################
@@ -489,16 +489,14 @@ combined.net.scatter <-
   net_panel(net.files[["enjoyment_joy"]]) +
   net_panel(net.files[["anxiety_frustration"]]) +
   scatter_states(pairs$love_sadness,        colour = FALSE, title = NULL,
-                 xlab = "stateE1", ylab = "stateE2") +
+                 xlab = "stateE1", ylab = "stateE2", base_size = 18) +
   scatter_states(pairs$enjoyment_joy,       colour = FALSE, title = NULL,
-                 xlab = "stateE1", ylab = NULL) +   # y title only on left column
+                 xlab = "stateE1", ylab = NULL,      base_size = 18) +
   scatter_states(pairs$anxiety_frustration, colour = FALSE, title = NULL,
-                 xlab = "stateE1", ylab = NULL) +
+                 xlab = "stateE1", ylab = NULL,      base_size = 18) +
   plot_layout(nrow = 2, byrow = TRUE) +
-  plot_annotation(
-    tag_levels = list(c("A", "B", "C", "D", "E", "F")),
-    theme = theme(plot.tag = element_text(face = "bold", size = 16))
-  )
+  plot_annotation(tag_levels = list(c("A", "B", "C", "D", "E", "F"))) &
+  theme(plot.tag = element_text(face = "bold", size = 24))
 combined.net.scatter
 ggsave(file.path(out.dir.fig, "combined_network_scatter_ABCDEF.png"),
        plot = combined.net.scatter, width = 15, height = 10, dpi = 300)

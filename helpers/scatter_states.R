@@ -11,7 +11,7 @@ scatter_states <- function(p, colour = TRUE, title = p$label,
                            emotions = c("E1", "E2"),
                            xlab = paste("Intensity of", emotions[1]),
                            ylab = paste("Intensity of", emotions[2]),
-                           check = TRUE) {
+                           check = TRUE, base_size = 12) {
   d <- p$data
   
   if (check) {
@@ -30,7 +30,7 @@ scatter_states <- function(p, colour = TRUE, title = p$label,
     scale_y_continuous(limits = c(0, p$max.E2), expand = c(0, 0)) +
     # labs(x = xlab, y = ylab, title = title) +
     labs(x = xlab, y = ylab) +
-    theme_minimal(base_size = 12) +
+    theme_minimal(base_size = base_size) +
     theme(aspect.ratio = 1,
           panel.grid   = element_blank(),
           panel.border = element_rect(fill = NA, colour = "grey70"),
