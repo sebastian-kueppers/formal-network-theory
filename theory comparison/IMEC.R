@@ -1,16 +1,11 @@
 ## IMEC theory comparison (coding = IMEC/IMEC.docx, state 2026-11-17)
 ## Maier, van Dongen & Borsboom (2023). Ising Model of Explanatory Coherence.
-##
-## The edge table in IMEC.docx lists EFFECTIVE weights per hypothesis (i.e.,
-## joint explanations are already split). The network is therefore built
-## directly from that table, not via IMEC::explain() (which would split again).
-## Each edge is tagged by type so that sensitivity analyses can vary it:
+
+## Each edge is tagged by type:
 ##   direct = follows from the hypothesis alone
 ##   joint  = hypothesis co-explains together with another one (weight already split)
 ##   aux    = needs one auxiliary assumption (rule: .5)
 ##   contra = contradiction (-4)
-
-#all paths are relative to the project root: open Analysis.Rproj before running this script
 
 library(IsingSampler)  # IsingLikelihood()
 library(qgraph)
@@ -76,8 +71,6 @@ edges <- read.table(header = TRUE, stringsAsFactors = FALSE, text = "
 ## ---- Build the weight matrix -------------------------------------------------
 ## v = list of variant switches:
 ##   aux_factor   multiplies all 'aux' edges (e.g., .5 -> .25 or .75)
-##   no_competition drops hypothesis-hypothesis contradictions
-##   extra        data.frame of additional edges (from, to, weight, type)
 build <- function(ev = ev_default, v = list()) {
   e <- edges
   if (!is.null(v$extra)) e <- rbind(e, v$extra)
@@ -91,7 +84,9 @@ build <- function(ev = ev_default, v = list()) {
 }
 
 main <- build()
-print(main$W)                      # check the coded network before computing anything
+
+# check network
+print(main$W)
 
 ## ===========================================================================
 
@@ -107,12 +102,22 @@ lay <- rbind(cbind(c(-1, -.6), 2),                          # NW  top-left
              cbind(c(.6, 1), -2),                           # AIM bottom-right
              cbind(c(.6, 1), 2),                            # AP  top-right
              cbind(seq(-1, 1, length.out = length(phen)), 0))
-png("theory comparison/imec_network.png", width = 2400, height = 1600, res = 200)
+
+cols <- c("#E69F00", "#56B4E9", "#009E73", "#CC79A7", "grey85")
+
+png("theory comparison/imec_network.png", width = 2800, height = 1600, res = 200)
+layout(matrix(1:2, nrow = 1), widths = c(3, 1.5))   # left: network, right: legend
+
 qgraph(main$W, layout = lay, labels = lab, groups = grp,
        shape = ifelse(lab %in% phen, "square", "circle"),
-       color = c("#E69F00", "#56B4E9", "#009E73", "#CC79A7", "grey85"),
-       posCol = "#0072B2", negCol = "#D55E00", vsize = 7, label.cex = .9,
-       legend = TRUE, legend.cex = .5)
+       color = cols, posCol = "#0072B2", negCol = "#D55E00",
+       vsize = 7, label.cex = 1.1, legend = FALSE)
+
+par(mar = c(0, 0, 0, 0)); plot.new()
+legend("left",
+       legend = c("Network theory", "Bipolar valence", "Affective Ising Model",
+                  "Appraisal account of mixed emotions", "Phenomena"),
+       pch = 21, pt.bg = cols, pt.cex = 2.5, cex = 1.5, bty = "n", y.intersp = 1.6)
 dev.off()
 
 
@@ -129,44 +134,3 @@ round(P, 3)
 # 1.000 0.867 0.007 0.993 0.991 0.996 0.980 
 
 
-
-
-
-## ---- 4. Robustness: auxiliary assumptions as explicit proposition nodes -------
-## Main coding: an explanation that needs one auxiliary assumption gets .5.
-## Here the auxiliary is added as its own proposition node instead (Thagard's
-## Principle 2c): core and auxiliary jointly explain the phenomenon, each with .5.
-## The auxiliary belongs to the core's theory and therefore ENTERS THE THEORY MEAN.
-## Default: one auxiliary per 'aux' edge. To code that several edges rest on the
-## SAME assumption, give them the same label (example commented out below).
-aux_e <- edges[edges$type == "aux", ]
-aux_e$aux <- paste0(aux_e$from, "a_", aux_e$to)          # e.g. "BI1a_A1"
-# aux_e$aux[aux_e$from == "BI1" & aux_e$to %in% c("A1", "A2")] <- "BI1a_readout"
-aux_ids <- unique(aux_e$aux)
-
-## theory membership of the auxiliaries
-owner <- setNames(rep(names(theories), lengths(theories)), unlist(theories))
-theories_aux <- theories
-for (a in aux_ids) {
-  t <- owner[[aux_e$from[aux_e$aux == a][1]]]
-  theories_aux[[t]] <- c(theories_aux[[t]], a)
-}
-
-## auxiliary -> phenomenon weights (core -> phenomenon edges stay at .5)
-A <- matrix(0, length(aux_ids), length(phen), dimnames = list(aux_ids, phen))
-for (i in seq_len(nrow(aux_e))) A[aux_e$aux[i], aux_e$to[i]] <- aux_e$weight[i]
-
-## Exact computation without enumerating 2^(15 + k) states: auxiliary nodes have
-## threshold 0 and are connected only to phenomena, so they can be summed out
-## analytically. With h_a = sum_j A[a, j] * x_j:
-##   P(core state) is proportional to P_main(core state) * prod_a 2*cosh(h_a)
-##   P(a = +1 | core state) = plogis(2 * h_a)
-props <- unlist(theories, use.names = FALSE)
-thr <- c(rep(0, length(props)), main$ev[phen])
-L   <- IsingLikelihood(main$W, thr, beta = 1, responses = c(-1L, 1L))
-S   <- as.matrix(L[, -1]); colnames(S) <- colnames(main$W)
-h   <- S[, phen, drop = FALSE] %*% t(A)                  # states x auxiliaries
-w   <- L$Probability * apply(2 * cosh(h), 1, prod); w <- w / sum(w)
-P_aux_model <- c(colSums((S == 1) * w), colSums(plogis(2 * h) * w))
-round(P_aux_model, 3)                                    # per node
-sapply(theories_aux, function(x) round(mean(P_aux_model[x]), 3))  # per theory
