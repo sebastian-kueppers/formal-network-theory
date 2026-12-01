@@ -4,8 +4,8 @@ All notable changes to this function are documented here.
 This file follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) principles.
 
 ## 1.1.3 – patch (2026-12-01)
-- Fix: the number of goal activations per kind (E1, E2, E1E2) is now rounded instead of
-  truncated by `rep()`. This way, the total always equals `n.goal.activation`. 
+### Fixed
+- the number of goal activations per kind (E1, E2, E1E2) is now rounded instead of truncated by `rep()`. This way, the total always equals `n.goal.activation`. Results are unchanged for all settings reported in the manuscript and the supplementary materials.
 
 ## [1.1.3] - 2026-11-10
 ### Changed
