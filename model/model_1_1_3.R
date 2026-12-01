@@ -797,9 +797,11 @@ cooccurrence.model <- function(
   
   #create vector of kinds of goal activation
   
-  vec.goal <- c(rep("E1", dist.goal.activation[1] * n.goal.activation),
-                rep("E2", dist.goal.activation[2] * n.goal.activation),
-                rep("E1E2", dist.goal.activation[3] * n.goal.activation))
+  n.goal.E1 <- round(dist.goal.activation[1] * n.goal.activation)
+  n.goal.E2 <- round(dist.goal.activation[2] * n.goal.activation)
+  vec.goal <- c(rep("E1", n.goal.E1),
+                rep("E2", n.goal.E2),
+                rep("E1E2", max(0, n.goal.activation - n.goal.E1 - n.goal.E2)))
   
   
   #create vector of intensities of goal activation from uniform distribution according to range.goal.activation
