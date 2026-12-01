@@ -13,7 +13,7 @@ helpers/ # shared helper functions (one function per file), sourced by the scrip
 toy example/ # toy example script and output
 empirical example/ # study data, analysis script, and estimated networks
 	simulation/ # simulations from the empirical networks (results, figures)
-supplementary analyses/ # sensitivity analyses for the toy example
+supplementary analyses/ # sensitivity analyses, presented in the Supplementary Materials
 theory comparison/ # IMEC theory comparison
 
 ```
