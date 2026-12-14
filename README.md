@@ -8,7 +8,7 @@ This repository contains the formal co-occurrence model, the toy example, the em
 
 ```
 
-model/ # cooccurrence.model() and ising_network(), version 1.1.3 (see CHANGELOG.md)
+model/ # cooccurrence.model() and ising_network(), version 1.1.4 (see CHANGELOG.md)
 helpers/ # shared helper functions (one function per file), sourced by the scripts
 toy example/ # toy example script and output
 empirical example/ # study data, analysis script, and estimated networks

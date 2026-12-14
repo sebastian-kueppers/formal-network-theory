@@ -6,13 +6,13 @@
 #b) relative frequency of activating situations (dist.goal.activation)
 #c) cross-edge type "central" instead of "random"
 
-#Model: model/model_1_1_3.R
+#Model: model/model_1_1_4.R
 ##################################################
 ##################################################
 
 #all paths are relative to the project root: open Analysis.Rproj before running this script
 
-source("model/model_1_1_3.R")
+source("model/model_1_1_4.R")
 
 library(ggplot2)
 library(dplyr)
@@ -110,13 +110,13 @@ conditions <- names(sens.par)
 if (run.sim) {
   sens <- lapply(setNames(names(sens.par), names(sens.par)), function(cond)
     lapply(setNames(cells, cells), function(cell) simulate_toy(cell, cond, seed = seed)))
-  saveRDS(sens, file.path(out.dir, "toy_sensitivity_sims_1-1-3.rds"))
+  saveRDS(sens, file.path(out.dir, "toy_sensitivity_sims_1-1-4.rds"))
 } else {
-  sens <- readRDS(file.path(out.dir, "toy_sensitivity_sims_1-1-3.rds"))
+  sens <- readRDS(file.path(out.dir, "toy_sensitivity_sims_1-1-4.rds"))
 }
 
 #main simulation from toy_example.R as reference
-sens <- c(list(main = readRDS("toy example/output/toy_sims_1-1-3.rds")), sens)
+sens <- c(list(main = readRDS("toy example/output/toy_sims_1-1-4.rds")), sens)
 conditions <- names(sens)
 
 sens.p <- lapply(sens, function(cond) lapply(cond, prep_pair))

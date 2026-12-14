@@ -5,13 +5,13 @@
 #
 #Three simulation cells: mixed emotions, positive blends, negative blends.
 #
-#Model: model/model_1_1_3.R
+#Model: model/model_1_1_4.R
 ##################################################
 ##################################################
 
 #all paths are relative to the project root: open Analysis.Rproj before running this script
 
-source("model/model_1_1_3.R") #function for simulating the model
+source("model/model_1_1_4.R") #function for simulating the model
 
 library(igraph)
 library(qgraph)
@@ -101,9 +101,9 @@ if (run.sim) {
   toy <- list(mixed    = sim_mixed(seed = seed),
               positive = sim_positive(seed = seed),
               negative = sim_negative(seed = seed))
-  saveRDS(toy, file.path(out.dir, "toy_sims_1-1-3.rds"))
+  saveRDS(toy, file.path(out.dir, "toy_sims_1-1-4.rds"))
 } else {
-  toy <- readRDS(file.path(out.dir, "toy_sims_1-1-3.rds"))
+  toy <- readRDS(file.path(out.dir, "toy_sims_1-1-4.rds"))
 }
 
 data.mixed    <- toy$mixed$data

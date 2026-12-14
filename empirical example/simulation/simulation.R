@@ -10,14 +10,14 @@
 #
 #Networks: empirical example/top_emotion_networks_ising.RDS
 #          (Analysis_final.R, section 1.2; run it on the anonymized data first)
-#Model: model/model_1_1_3.R
+#Model: model/model_1_1_4.R
 ##################################################
 ##################################################
 
 #all paths are relative to the project root: open Analysis.Rproj before running this script
 emp.dir <- "empirical example"
 
-source("model/model_1_1_3.R") #function for simulating the model
+source("model/model_1_1_4.R") #function for simulating the model
 
 library(ggplot2)
 library(dplyr)
@@ -40,7 +40,7 @@ dir.create(out.dir.fig, recursive = TRUE, showWarnings = FALSE)
 #TRUE: run the three simulations (takes a while) and save them
 #FALSE: load the saved simulations from out.dir
 run.sim  <- FALSE
-sim.file <- file.path(out.dir, "cooccurrence_sims_threshold-0-4_m1-1-3.rds")
+sim.file <- file.path(out.dir, "cooccurrence_sims_threshold-0-4_m1-1-4.rds")
 
 ##################################################
 ##################################################

@@ -6,11 +6,11 @@
 
 #Networks: empirical example/top_emotion_networks_ising.RDS
 #Main simulation: empirical example/simulation/simulation.R
-#Model: model/model_1_1_3.R
+#Model: model/model_1_1_4.R
 ##################################################
 ##################################################
 
-source("model/model_1_1_3.R")
+source("model/model_1_1_4.R")
 
 library(ggplot2)
 library(dplyr)
@@ -86,14 +86,14 @@ simulate_pair <- function(pair, condition = NULL, seed = seeds[[pair]], ...) {
 if (run.sim) {
   sens <- lapply(setNames(names(sens.par), names(sens.par)), function(cond)
     lapply(setNames(pair.names, pair.names), function(pair) simulate_pair(pair, cond)))
-  saveRDS(sens, file.path(out.dir, "empirical_sensitivity_sims_1-1-3.rds"))
+  saveRDS(sens, file.path(out.dir, "empirical_sensitivity_sims_1-1-4.rds"))
 } else {
-  sens <- readRDS(file.path(out.dir, "empirical_sensitivity_sims_1-1-3.rds"))
+  sens <- readRDS(file.path(out.dir, "empirical_sensitivity_sims_1-1-4.rds"))
 }
 
 #main simulation from simulation.R as reference
 sens <- c(list(main = readRDS(
-  "empirical example/simulation/results/cooccurrence_sims_threshold-0-4_m1-1-3.rds")),
+  "empirical example/simulation/results/cooccurrence_sims_threshold-0-4_m1-1-4.rds")),
   sens)
 conditions <- names(sens)
 
