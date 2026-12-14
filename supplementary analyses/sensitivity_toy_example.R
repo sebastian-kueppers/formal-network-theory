@@ -466,50 +466,6 @@ slope.blends <- lapply(setNames(conditions, conditions), function(cond)
 # node10      E2         16       16  0.749    1.2700  1.774
 # node10    E1E2         16       16  1.158    1.7450  2.232
 
-##################################################
-##################################################
-#Summary table (cf. Table 5, toy example columns)
-##################################################
-##################################################
-
-fmt <- function(m, sd) sprintf("%.2f (%.2f)", m, sd)
-
-fmt_f <- function(s) {
-  o <- attr(s, "summary")
-  o <- o[o$set == "overall", ]
-  paste(sprintf("%s: median dB = %.2f [%.2f, %.2f], %d/%d > 0",
-                o$shared, o$dB.median, o$dB.min, o$dB.max, o$n.dB.pos, o$n.ordinary),
-        collapse = "; ")
-}
-
-fmt_min <- function(d) {
-  m <- mean_by_kind(d, "MIN")
-  paste(sprintf("%s: %s", m$kind, fmt(m$mean, m$sd)), collapse = "; ")
-}
-
-table.sens <- bind_rows(lapply(conditions, function(cond) {
-  p  <- sens.p[[cond]]
-  ls <- attr(lshape.mixed[[cond]], "lshape")
-  e  <- e.res[e.res$condition == cond, ]
-  data.frame(
-    condition = cond,
-    phenomenon = c("A", "B", "C", "D", "E", "F"),
-    mixed = c(fmt_min(p$mixed$data),
-              sprintf("r = %.3f", cor(p$mixed$data$stateE1, p$mixed$data$stateE2)),
-              sprintf("E1 arm: B = %.2f; E2 arm: B = %.2f", ls$estimate[1], ls$estimate[2]),
-              "-", "-",
-              if (cond == "a_shared") fmt_f(slope.mixed.a) else "-"),
-    positive = c(fmt_min(p$positive$data), "-", "-",
-                 sprintf("r = %.3f", e$r.pos),
-                 sprintf("r = %.3f vs. %.3f, q = %.2f", e$r.pos, e$r.neg, e$q),
-                 fmt_f(slope.blends[[cond]]$positive)),
-    negative = c(fmt_min(p$negative$data), "-", "-",
-                 sprintf("r = %.3f", e$r.neg), "-",
-                 fmt_f(slope.blends[[cond]]$negative))
-  )
-}))
-table.sens
-write.csv(table.sens, file.path(out.dir, "table_sensitivity_toy_example.csv"), row.names = FALSE)
 
 ##################################################
 ##################################################

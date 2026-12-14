@@ -434,51 +434,6 @@ slope.res <- lapply(setNames(conditions, conditions), function(cond)
 # Reality      E2          4        3 -0.439    1.0210  3.760
 # Reality    E1E2          4        2 -1.020    0.1165  1.758
 
-##################################################
-##################################################
-#Summary table (cf. Table 5, empirical example columns)
-##################################################
-##################################################
-
-fmt <- function(m, sd) sprintf("%.2f (%.2f)", m, sd)
-
-fmt_f <- function(s) {
-  o <- attr(s, "summary")
-  o <- o[o$set == "overall", ]
-  paste(sprintf("%s: median dB = %.2f [%.2f, %.2f], %d/%d > 0",
-                o$shared, o$dB.median, o$dB.min, o$dB.max, o$n.dB.pos, o$n.ordinary),
-        collapse = "; ")
-}
-
-fmt_min <- function(d) {
-  m <- mean_by_kind(d, "MIN")
-  paste(sprintf("%s: %s", m$kind, fmt(m$mean, m$sd)), collapse = "; ")
-}
-
-table.sens <- bind_rows(lapply(conditions, function(cond) {
-  p  <- sens.p[[cond]]
-  ls <- attr(lshape.mixed[[cond]], "lshape")
-  e  <- e.res[e.res$condition == cond, ]
-  data.frame(
-    condition = cond,
-    phenomenon = c("A", "B", "C", "D", "E", "F"),
-    mixed = c(fmt_min(p$love_sadness$data),
-              sprintf("r = %.3f", cor(p$love_sadness$data$stateE1, p$love_sadness$data$stateE2)),
-              sprintf("E1 arm: B = %.2f; E2 arm: B = %.2f", ls$estimate[1], ls$estimate[2]),
-              "-", "-",
-              fmt_f(slope.res[[cond]]$love_sadness)),
-    positive = c(fmt_min(p$enjoyment_joy$data), "-", "-",
-                 sprintf("r = %.3f", e$r.pos),
-                 sprintf("r = %.3f vs. %.3f, q = %.2f", e$r.pos, e$r.neg, e$q),
-                 fmt_f(slope.res[[cond]]$enjoyment_joy)),
-    negative = c(fmt_min(p$anxiety_frustration$data), "-", "-",
-                 sprintf("r = %.3f", e$r.neg), "-",
-                 fmt_f(slope.res[[cond]]$anxiety_frustration))
-  )
-}))
-table.sens
-write.csv(table.sens, file.path(out.dir, "table_sensitivity_empirical_example.csv"),
-          row.names = FALSE)
 
 ##################################################
 ##################################################
